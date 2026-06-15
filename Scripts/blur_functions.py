@@ -21,8 +21,8 @@ def get_blur(epoch, epochs_to_final=300, \
             this parameter adjusts how fast sigma will change over the course of training.
         start_sigma: initial value for blurring kernel size (pixels)
         final_sigma: final value for blurring kernel size (pixels)
-            default is 1/8=0.125, because that results in kernel size=1 pixel.
-        sigma_nonlin: should sigma change in a non-linear way?
+            default is 1/8=0.125 sicne kernel size=1 pixel.
+        sigma_nonlin: if sigma should change in a non-linear way?
             if False (default), then sigma will vary linearly.
         base: if sigma_nonlin=True, this specifies shape of the nonlinearity.
             Base>1 = faster change at beginning

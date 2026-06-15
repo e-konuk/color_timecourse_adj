@@ -44,9 +44,9 @@ def get_img_adj(epoch, epochs_to_final=200,
     # Linearly interpolate sigma between start_sigma and final_sigma
     sigma = start_sigma + (final_sigma - start_sigma) * (epoch / epochs_to_final)
 
-    # Scale RG and BY values using sigma
-    RG = 1.0
-    BY = sigma
+    # Scale RG and BY values using sigma, set to 1.0 to keep channel on
+    RG = sigma
+    BY = sigma 
 
     transform = img_adj.MyCustomTransform(RG, BY)
     def new_function(img):

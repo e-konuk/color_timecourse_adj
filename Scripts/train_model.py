@@ -38,25 +38,6 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
     
     print('trial_number = %d, debug = %s, training_type = %s, csvDir = %s'%(trial_number, debug, training_type, csvDir))
 
-
-    ###########################################################################
-    # if 'BW' in training_type:
-    #     to_bw=True;
-    #     # 0 = convert ims to grayscale
-    #     input_dim = 1; # 1 color channel
-    # #################
-    # # 3 channels for RG, BY, 
-    # #################
-    # else:
-    #     to_bw=False;
-    #     # 1 = keep in RGB form
-    #     input_dim = 3; # 3 color channels
-    
-    ###########################################################################
-    # input_dim: 
-    # 1 channel for BW
-    # 3 channels for RG, BY, and all else
-
     # to_bw converts ims to grayscale
     to_bw = False
     input_dim = 3;
@@ -72,35 +53,18 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
         blur = 1;
         # 1 = linear blur
         
-    ###########################################################################
-
-    ###########################################################################
-    # if 'NoBlur' in training_type:
-    #     blur = 0;
-    #     # 0 = no blur at all
-    # elif ('LinearBlur' in training_type) and ('NonLin' not in training_type):
-    #     blur = 1;
-    #     # 1 = linear timecourse of blur reduction
-    # More sever blur case
-    # else:
-    #     blur = 2;
-    #     # 2 = nonlinear timecourse of blur reduction 
-
-   
 
     # Check if we do linear color adjustment
     if 'Color' in training_type:
         color_adj = 1;
     else:
         color_adj = 0
-    ###########################################################################
     
     print('to_bw = %d, input_dim = %d, blur = %d, color_adj = %d'%(to_bw, input_dim, blur, color_adj))
     
     print('Loading .csv files, creating dataloaders...')
     
-    # Dataset_functions needs to have the correct path to the images being loaded
-    # csvfiles/ecosetRG/testtrainval/ 
+
     train_img_list, train_label_list = dataset_functions.load_data('train', csvDir)
     val_img_list, val_label_list = dataset_functions.load_data('val', csvDir)
     test_img_list, test_label_list = dataset_functions.load_data('test', csvDir)
@@ -109,9 +73,6 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
         # train_img_list = [i.split('RG')[0] + 'RG_RESIZED' + i.split('RG')[1] for i in train_img_list]
         # val_img_list = [i.split('RG')[0] + 'RG_RESIZED' + i.split('RG')[1] for i in val_img_list]
         # test_img_list = [i.split('RG')[0] + 'RG_RESIZED' + i.split('RG')[1] for i in test_img_list]
-    ####################################################################################################
-    # Leave folder unmodified, original strings should be reconstrcuted
-    ####################################################################################################
     train_img_list = [i.split(csvDir)[0] + csvDir + i.split(csvDir)[1] for i in train_img_list]
     val_img_list = [i.split(csvDir)[0] + csvDir + i.split(csvDir)[1] for i in val_img_list]
     test_img_list = [i.split(csvDir)[0] + csvDir + i.split(csvDir)[1] for i in test_img_list]
@@ -149,7 +110,7 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.SGD(model.parameters(), lr=learningRate, weight_decay=weightDecay, momentum=.9)
 
-    # this is my general training function
+    # general training function
     def train(model, train_dataloader, device, debug=False, blur_func = None, color_func = None):
         num_correct_training = 0
         for step_num, (x, y) in enumerate(train_dataloader):
@@ -265,11 +226,6 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
             print('saving first image this epoch to %s'%img_save_filename)
             if first_img.shape[0]==1:
                 first_img = np.tile(first_img, [3,1,1])
-            # first_img = np.uint8(np.round(np.min([np.max([first_img * 255, 1]), 255])))
-            # print(first_img[0,0:5, 0:5])
-            # print(np.min(first_img), np.max(first_img))
-            # print(first_img.dtype)
-            # print(first_img.shape)
             i = np.minimum(np.maximum(np.uint8(first_img * 255), 0), 255)
             img_pil = Image.fromarray(np.moveaxis(i, [0], [2]))
             # img_pil = Image.fromarray(first_img)
@@ -310,24 +266,6 @@ def run(trial_number = 1, debug = False, training_type = 'ColorNoBlur', save_fir
         et_val = time.time()
         print('Validation took: %.5f sec'%(et_val - st_val))
         
-        # num_correct_test = 0
-        # print('Looping over test data set')
-        # sys.stdout.flush()
-        # for batch_num, (x, y) in enumerate(test_dataloader):
-    
-        #     if debug and (batch_num>1):
-        #         break
-
-            
-        #     if np.mod(batch_num, 100)==0:
-        #         print('Batch %d of %d'%(batch_num, len(test_dataloader)))
-        #         sys.stdout.flush()
-                
-        #     x, y = x.to(device), y.to(device)
-        #     if blur_func is not None:
-        #         x = blur_func(x)
-        #     outputs = model(x)
-        #     num_correct_test += (torch.argmax(outputs, axis=1) == y).sum().item()
     
         
         # compute results/performance for this epoch

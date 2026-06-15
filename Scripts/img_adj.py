@@ -186,16 +186,6 @@ def process (fn2load, RG, BY):
     image_rgb_weighted = np.minimum(np.maximum(image_rgb_weighted, 0), 255).astype('uint8')
     plt.imshow(image_rgb_weighted)
 
-    # # Convert back to RGB space
-    # im_rgb_adj = cv2.cvtColor(np.uint8(im_cielab), cv2.COLOR_Lab2RGB)
-    # im_rgb_adj_pil = Image.fromarray(im_rgb_adj)
-
-    # # Resize and center the image to 224x224 without padding
-    # im_rgb_adj_pil = resize_and_crop_center(im_rgb_adj_pil, (224, 224))
-    
-    # # Output file path
-    # output_filename = os.path.join(output_dir, os.path.basename(fn2load))
-    # im_rgb_adj_pil.save(output_filename)
 
 # Function to obtain color adjustment function
 import torch
@@ -208,9 +198,6 @@ class MyCustomTransform(nn.Module):
         self.BY = BY
 
     def forward(self, img):
-        # img input [batch, channel, height, width]
-        # device = img.device
-        # image_rgb_tensor = img.unsqueeze(0).to(device)
 
         #################
         # RGB to CIELAB

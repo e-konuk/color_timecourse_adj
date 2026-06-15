@@ -119,9 +119,7 @@ def run(Ecoset_folder):
         os.makedirs(folder)
         
     np.random.seed(645656) # want this to be reproducible later on
-    # for i in range(1):
     # Set to 1 for testing
-    ######################################################33
     for i in range(1000):
       inds_for_epoch = sample(lstOfInds,50000) # 50,000 images per epoch
       filename = os.path.join(folder, 'epoch%d.csv'%i)
